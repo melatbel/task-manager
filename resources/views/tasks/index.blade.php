@@ -4,25 +4,14 @@
     <div class="card">
         <div class="card-header">Projects</div>
         <div class="card-body">
-            <form method="GET" action="{{ route('tasks.index') }}" class="form-row">
-                <label for="project">Select project</label>
-                <select id="project" name="project" class="form-control form-grow" onchange="this.form.submit()">
-                    @forelse ($projects as $item)
-                        <option value="{{ $item->id }}" @selected($project?->is($item))>{{ $item->name }}</option>
-                    @empty
-                        <option>No projects yet</option>
-                    @endforelse
-                </select>
-            </form>
-
             <form method="POST" action="{{ route('projects.store') }}" class="form-row">
                 @csrf
                 <label for="project-name">New project</label>
-                <input id="project-name" type="text" name="name" value="{{ old('name') }}" maxlength="255" required
+                <input id="project-name" type="text" name="name" value="{{ $errors->project->any() ? old('name') : '' }}" maxlength="255" required placeholder="Project name"
                        class="form-control form-grow">
                 <button type="submit" class="btn btn-primary">Add project</button>
             </form>
-            @error('name')
+            @error('name', 'project')
                 <p class="text-danger">{{ $message }}</p>
             @enderror
         </div>
@@ -30,13 +19,25 @@
 
     @if ($project)
         <div class="card">
-            <div class="card-header">Tasks &ndash; {{ $project->name }}</div>
+            <div class="card-header card-header-split">
+                <span>Tasks</span>
+                <span class="badge">{{ $tasks->count() }} {{ $tasks->count() > 1 ? 'tasks' : 'task' }}</span>
+            </div>
             <div class="card-body">
+                <form method="GET" action="{{ route('tasks.index') }}" class="form-row">
+                    <label for="project">Select project</label>
+                    <select id="project" name="project" class="form-control form-grow" onchange="this.form.submit()">
+                        @foreach ($projects as $item)
+                            <option value="{{ $item->id }}" @selected($project->is($item))>{{ $item->name }}</option>
+                        @endforeach
+                    </select>
+                </form>
+
                 <form method="POST" action="{{ route('tasks.store') }}" class="form-row">
                     @csrf
                     <input type="hidden" name="project_id" value="{{ $project->id }}">
                     <label for="task-name">New task</label>
-                    <input id="task-name" type="text" name="name" maxlength="255" required class="form-control form-grow">
+                    <input id="task-name" type="text" name="name" maxlength="255" required placeholder="What needs doing?" class="form-control form-grow">
                     <button type="submit" class="btn btn-primary">Add task</button>
                 </form>
                 @error('name')
@@ -44,7 +45,7 @@
                 @enderror
 
                 @if ($tasks->isEmpty())
-                    <p class="empty">No tasks in this project yet.</p>
+                    <p class="empty">No tasks in this project yet.<span>Type a task above and press Add task.</span></p>
                 @else
                     <table class="table">
                         <thead>
@@ -78,7 +79,7 @@
                             @endforeach
                         </tbody>
                     </table>
-                    <p class="hint">Drag a row by the &#9776; handle to change its priority. 1 is the highest.</p>
+                    <p class="hint">Drag a row by the &#9776; handle to change its priority.</p>
                 @endif
             </div>
         </div>
