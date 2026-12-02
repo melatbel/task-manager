@@ -1,4 +1,4 @@
-# Task Manager
+# Task Management
 
 A small Laravel 11+ application for managing tasks. Tasks belong to a project, can be created, edited and deleted, and are reordered by drag and drop. The priority of a task is its position in the list: #1 is at the top, #2 comes next, and so on. Priorities are kept per project and are saved to MySQL whenever you drop a task in a new place.
 
@@ -31,13 +31,59 @@ DB_PASSWORD=
 
 ```bash
 mysql -u root -e "CREATE DATABASE task_manager CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
-php artisan migrate --seed
+php artisan migrate
 npm install
 npm run build
 php artisan serve
 ```
 
-Open http://127.0.0.1:8000. The seeder adds three example projects (Personal, Work and Shopping). More projects can be added from the page itself.
+Open http://127.0.0.1:8000. The app starts empty. Use the "New project" box on the page to add your first project, then add tasks to it.
+
+## How this project was created
+
+These commands create the same project structure from scratch, in case you want to recreate it.
+
+```bash
+# 1. Create a new Laravel project (needs Composer and PHP 8.3+)
+composer create-project laravel/laravel task-management
+cd task-management
+
+# 2. Drag and drop library (used in resources/js/app.js)
+npm install sortablejs
+
+# 3. Models with their migrations and factories
+php artisan make:model Project -mf
+php artisan make:model Task -mf
+
+# 4. Controllers
+php artisan make:controller TaskController --resource
+php artisan make:controller ProjectController
+php artisan make:controller TaskReorderController --invokable
+
+# 5. Form requests (validation)
+php artisan make:request StoreTaskRequest
+php artisan make:request UpdateTaskRequest
+php artisan make:request StoreProjectRequest
+php artisan make:request ReorderTasksRequest
+
+# 6. Tests
+php artisan make:test TaskTest
+```
+
+After creating the files, set the database values in `.env`, then run `php artisan migrate` and `npm run build`.
+
+## Useful commands
+
+| Command | What it does |
+| --- | --- |
+| `php artisan serve` | Starts the app at http://127.0.0.1:8000 |
+| `npm run dev` | Starts Vite for development, rebuilding CSS and JS as you edit |
+| `npm run build` | Builds the CSS and JS for production into `public/build` |
+| `php artisan migrate` | Creates any missing database tables |
+| `php artisan migrate:fresh` | Drops every table and recreates them (deletes all data) |
+| `php artisan route:list` | Lists all routes of the app |
+| `php artisan test` | Runs the test suite |
+| `php artisan optimize:clear` | Clears the cached config, routes and views |
 
 ## Running the tests
 

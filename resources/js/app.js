@@ -38,3 +38,12 @@ if (list) {
         onEnd: saveOrder,
     });
 }
+
+const alertBox = document.querySelector('.alert');
+
+if (alertBox) {
+    setTimeout(() => {
+        alertBox.classList.add('alert-hide');
+        alertBox.addEventListener('transitionend', () => alertBox.remove(), { once: true });
+    }, 4000);
+}

@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "task-management/app",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "A small Laravel app for managing tasks in projects, with drag and drop priorities.",
+    "keywords": ["laravel", "tasks", "projects"],
     "license": "MIT",
     "require": {
         "php": "^8.3",
