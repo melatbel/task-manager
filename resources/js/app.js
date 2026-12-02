@@ -32,6 +32,8 @@ const saveOrder = async () => {
 if (list) {
     Sortable.create(list, {
         handle: '.drag-handle',
+        ghostClass: 'task-ghost',
+        chosenClass: 'task-chosen',
         animation: 150,
         onEnd: saveOrder,
     });
