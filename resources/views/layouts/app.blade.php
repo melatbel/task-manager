@@ -8,10 +8,10 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased">
-    <header class="bg-gradient-to-r from-indigo-600 to-violet-600 pb-24 pt-10 text-white">
+    <header class="bg-sky-950 pb-24 pt-10 text-white">
         <div class="mx-auto max-w-3xl px-4">
             <a href="{{ route('tasks.index') }}" class="text-3xl font-bold tracking-tight">{{ config('app.name') }}</a>
-            <p class="mt-1 text-sm text-indigo-100">Organise your work by project and drag tasks into priority order.</p>
+            <p class="mt-1 text-sm text-sky-200">Organise your work by project and drag tasks into priority order.</p>
         </div>
     </header>
 
