@@ -61,7 +61,7 @@
                             @foreach ($tasks as $task)
                                 <tr data-id="{{ $task->id }}">
                                     <td class="col-handle drag-handle" title="Drag to reorder">&#9776;</td>
-                                    <td class="priority">#{{ $task->priority }}</td>
+                                    <td class="priority">{{ $task->priority }}</td>
                                     <td>{{ $task->name }}</td>
                                     <td class="col-date">{{ $task->created_at->format('d M Y H:i') }}</td>
                                     <td class="col-date">{{ $task->updated_at->format('d M Y H:i') }}</td>
@@ -78,7 +78,7 @@
                             @endforeach
                         </tbody>
                     </table>
-                    <p class="hint">Drag a row by the &#9776; handle to change its priority. #1 is the highest.</p>
+                    <p class="hint">Drag a row by the &#9776; handle to change its priority. 1 is the highest.</p>
                 @endif
             </div>
         </div>

@@ -4,7 +4,7 @@ const list = document.getElementById('task-list');
 
 const refreshPriorities = () => {
     list.querySelectorAll('.priority').forEach((badge, index) => {
-        badge.textContent = `#${index + 1}`;
+        badge.textContent = `${index + 1}`;
     });
 };
 
