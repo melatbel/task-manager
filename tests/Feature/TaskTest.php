@@ -133,6 +133,6 @@ class TaskTest extends TestCase
         $this->post(route('projects.store'), ['name' => 'Garden'])->assertRedirect();
         $this->assertDatabaseHas('projects', ['name' => 'Garden']);
 
-        $this->post(route('projects.store'), ['name' => 'Garden'])->assertSessionHasErrors('name');
+        $this->post(route('projects.store'), ['name' => 'Garden'])->assertSessionHasErrors('name', null, 'project');
     }
 }
